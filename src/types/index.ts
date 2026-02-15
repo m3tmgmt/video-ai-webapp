@@ -18,11 +18,12 @@ export type VideoAiStage =
   | 'error';
 
 /** Страница приложения (для state-based роутинга) */
-export type AppPage = 'setup' | 'recording' | 'results';
+export type AppPage = 'setup' | 'recording' | 'results' | 'dashboard';
 
 /** URL параметры из Mini App */
 export interface IUrlParams {
   syncId: string | null;
+  userId: string | null;
   assessmentId: string | null;
 }
 
@@ -392,4 +393,62 @@ export interface ISessionSyncEvent {
   payload: unknown;
   /** Timestamp */
   timestamp: number;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD — ROM Scheduling + AI Coaching (B-08)
+// Локальная копия из packages/shared/src/types/rom-schedule.ts
+// ═══════════════════════════════════════════════════════════════
+
+/** Расписание ROM замера */
+export interface IRomSchedule {
+  id: string;
+  userId: string;
+  clientId: string | null;
+  joint: string;
+  exercise: string;
+  frequencyDays: number;
+  lastMeasuredAt: string | null;
+  nextDueAt: string;
+  weekNumber: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Результат AI coaching анализа */
+export interface IRomCoachingResult {
+  improvement: string;
+  nextSteps: string[];
+  insights: string;
+  milestones: IRomMilestone[];
+  weekOverWeek: IWeekComparison | null;
+  confidence: number;
+  source: 'groq' | 'rule_based' | 'hardcoded';
+}
+
+/** ROM milestone */
+export interface IRomMilestone {
+  type: string;
+  label: string;
+  achievedAt: string;
+  degrees?: number;
+}
+
+/** Сравнение неделя-к-неделе */
+export interface IWeekComparison {
+  currentWeekAvg: number;
+  previousWeekAvg: number;
+  changeDegrees: number;
+  changePercent: number;
+}
+
+/** Точка графика ROM тренда */
+export interface IRomTrendPoint {
+  date: string;
+  degrees: number;
+  joint: string;
+  confidence: number;
+  isNormal: boolean;
+  milestone?: string;
 }

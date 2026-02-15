@@ -51,7 +51,22 @@ export function Results({ syncId, assessmentId, onNavigate }: ResultsProps) {
         </div>
       )}
 
-      <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
+      <div style={{ display: 'flex', gap: '12px', marginTop: '20px', flexWrap: 'wrap' }}>
+        <button
+          onClick={() => onNavigate('dashboard')}
+          style={{
+            flex: '1 1 100%',
+            padding: '16px',
+            fontSize: '16px',
+            background: '#2196F3',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            cursor: 'pointer',
+          }}
+        >
+          📊 Dashboard прогресса
+        </button>
         <button
           onClick={() => onNavigate('setup')}
           style={{
@@ -65,7 +80,7 @@ export function Results({ syncId, assessmentId, onNavigate }: ResultsProps) {
             cursor: 'pointer',
           }}
         >
-          ← Новый замер
+          Новый замер
         </button>
         <button
           onClick={() => {

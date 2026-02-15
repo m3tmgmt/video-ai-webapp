@@ -6,6 +6,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { CameraSetup } from './pages/CameraSetup.tsx';
 import { Recording } from './pages/Recording.tsx';
 import { Results } from './pages/Results.tsx';
+import { Dashboard } from './pages/Dashboard.tsx';
 import type { AppPage, IUrlParams } from './types/index.ts';
 
 /** Парсинг URL параметров */
@@ -14,6 +15,7 @@ function parseUrlParams(): IUrlParams {
   return {
     syncId: params.get('syncId'),
     assessmentId: params.get('assessmentId'),
+    userId: params.get('userId'),
   };
 }
 
@@ -62,7 +64,7 @@ function App() {
         borderBottom: '1px solid #ddd',
         fontSize: '14px',
       }}>
-        {(['setup', 'recording', 'results'] as const).map((p) => (
+        {(['setup', 'recording', 'results', 'dashboard'] as const).map((p) => (
           <button
             key={p}
             onClick={() => navigate(p)}
@@ -103,6 +105,12 @@ function App() {
         <Results
           syncId={urlParams.syncId}
           assessmentId={urlParams.assessmentId}
+          onNavigate={navigate}
+        />
+      )}
+      {page === 'dashboard' && (
+        <Dashboard
+          userId={urlParams.userId}
           onNavigate={navigate}
         />
       )}
